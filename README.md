@@ -23,23 +23,20 @@ The project repository is structured as follows:
 
     ihtm-targets-template
         |-- .github/
-        |-- R/
         |-- data-raw/
         |-- data/
         |-- outputs/
+        |-- R/
         |-- renv/
         |-- reports/
-        |-- .Rprofile
         |-- _targets.R
+        |-- .Rprofile
         |-- packages.R
         |-- renv.lock
 
 - `.github` contains project testing and automated deployment of outputs
   workflows via continuous integration and continuous deployment (CI/CD)
   using Github Actions.
-
-- `R/` contains functions developed/created specifically for use in this
-  workflow.
 
 - `data-raw/` contains raw datasets, usually either downloaded from
   source or added manually, that are used in the project.
@@ -48,6 +45,9 @@ The project repository is structured as follows:
   workflow.
 
 - `outputs/` contains compiled reports and figures produced by the
+  workflow.
+
+- `R/` contains functions developed/created specifically for use in this
   workflow.
 
 - `renv/` contains `renv` package specific files and directories used by
@@ -60,13 +60,13 @@ The project repository is structured as follows:
 - `reports/` contains literate code for R Markdown and/or Quarto reports
   rendered in the workflow.
 
+- `_targets.R` file defines the steps in the workflow’s data ingest,
+  data processing, data analysis, and reporting pipeline.
+
 - `.Rprofile` file is a project R profile generated when initiating
   `renv` for the first time. This file is run automatically every time R
   is run within this project, and `renv` uses it to configure the R
   session to use the `renv` project library.
-
-- `_targets.R` file defines the steps in the workflow’s data ingest,
-  data processing, data analysis, and reporting pipeline.
 
 - `packages.R` file lists out all R package dependencies required by the
   workflow.
@@ -107,6 +107,20 @@ project is being initiated for the first time by a user.
 The current workflow has the following steps:
 
 ``` mermaid
+```
+
+To run the workflow, issue the following command in R from within the
+project directory
+
+``` r
+targets::tar_make()
+```
+
+or issue the following command in Terminal from within the project
+directory
+
+``` bash
+Rscript -e  "targets::tar_make()"
 ```
 
 ## Authors
